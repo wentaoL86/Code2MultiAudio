@@ -1,22 +1,48 @@
 <h1 align="center">Code2MultiAudio</h1>
-<p align="center"><strong>A Code-Centric Paradigm for Editing Speech, Music, and Sound Effects</strong></p>
-<p align="center">Wentao Lei &nbsp;·&nbsp; Ruoshui Yang &nbsp;·&nbsp; Tianxin Xie &nbsp;·&nbsp; Li Liu<sup>*</sup><br>
-The Hong Kong University of Science and Technology (Guangzhou) · HKUST(GZ)<br><sub>* Corresponding author</sub></p>
-<p align="center"><a href="https://code2multiaudio.pages.dev/"><strong>Audio Demo</strong></a> · <a href="https://code2multiaudio.pages.dev/C2MA-arXiv.pdf">Preprint</a> · <a href="https://code2multiaudio.pages.dev/citation.bib">BibTeX</a></p>
+<h3 align="center">A Code-Centric Paradigm for Editing Speech, Music, and Sound Effects</h3>
 
-[![C2MA generates, executes and verifies audio editing programs.](framework.png)](https://code2multiaudio.pages.dev/framework.pdf)
+<p align="center">
+  Wentao Lei &nbsp; · &nbsp; Ruoshui Yang &nbsp; · &nbsp; Tianxin Xie &nbsp; · &nbsp; Li Liu<sup>*</sup><br>
+  <sub>The Hong Kong University of Science and Technology (Guangzhou) &nbsp; · &nbsp; * Corresponding author</sub>
+</p>
 
-What if a violin should double the piano one octave higher? C2MA transcribes the piano once, shifts the score by 12 semitones, renders the violin, and mixes it with the original piano. Both parts share the same note timings.
+<p align="center">
+  <a href="https://code2multiaudio.pages.dev/"><strong>▶ Listen to 34 edits</strong></a> &nbsp; / &nbsp;
+  <a href="https://code2multiaudio.pages.dev/C2MA-arXiv.pdf">Paper</a> &nbsp; / &nbsp;
+  <a href="https://github.com/wentaoL86/Code2MultiAudio">GitHub</a> &nbsp; / &nbsp;
+  <a href="#citation">BibTeX</a>
+</p>
 
-## Abstract
+**Code2MultiAudio (C2MA)** turns a natural language instruction and its source audio into an executable program. Speech, music, and sound effects share one program, so a melody extracted in one step can guide a new instrument in the next.
 
-Existing audio editing methods often leave acoustic transformations implicit or rely on predefined tool interfaces, limiting fine-grained control and compositional editing across audio domains. We introduce Code2MultiAudio (C2MA), a code-centric paradigm that unifies speech, music, and sound effect editing through executable programs. Our key insight is that code provides a common representation for expressing, composing, and verifying audio transformations. By integrating articulatory gestures, symbolic musical scores, and signal processing graphs into a shared programming framework, C2MA makes editing operations, acoustic parameters, and cross-source dependencies explicit.
+<p align="center">
+  <a href="https://code2multiaudio.pages.dev/framework.pdf"><img src="https://code2multiaudio.pages.dev/framework.png" width="100%" alt="How C2MA generates, verifies and executes an audio editing program"></a>
+</p>
 
-We propose Compiler-Guided Audio Program Generation (CG-APG), which grounds instructions in audio scenes and synthesizes parameterized programs using structured operator constraints and compiler feedback. Our Self-Improving Audio Program Verifier (SI-APV) learns from errors introduced by perturbing executable programs. For a second training round, it selects the incorrect programs it initially scored most highly.
+## Listen to the edits
 
-C2MA surpasses the reported open-weight baselines in exact match on full MMAE and in pass rate on SkyAudio-EditBench. On MMAE, it also achieves higher consistency and exact match than SkyAudio-V1. These results highlight the potential of executable code for unified audio editing.
+| Speech | Music | Sound effects |
+| :--- | :--- | :--- |
+| [“Very scared” → “totally scared”](https://code2multiaudio.pages.dev/#mmae-176) | [Humming → piano](https://code2multiaudio.pages.dev/#mmae-18) | [Underwater acoustics](https://code2multiaudio.pages.dev/#mmae-1185) |
+| [Remove audience laughter](https://code2multiaudio.pages.dev/#mmae-1845) | [Piano → marimba](https://code2multiaudio.pages.dev/#mmae-513) | [Change only the second glass](https://code2multiaudio.pages.dev/#mmae-1434) |
 
-## MMAE · 2,000
+## How it works
+
+**Program generation.** CG-APG uses the instruction and the recording to select operations, set parameters, and connect intermediate results. The same program can edit vocal gestures, musical scores, and signal graphs.
+
+**Program verification.** SI-APV learns from deliberate errors in audio programs. When execution fails, it ranks alternative programs against the original request.
+
+## Results
+
+| Benchmark | Requests | C2MA |
+| :--- | ---: | :--- |
+| MMAE | 2,000 | **12.00%** exact match · 86.75% consistency |
+| SkyAudio-EditBench | 2,220 | **78.78%** pass rate · 1,749 passes |
+
+<details>
+<summary>Compare models and download results</summary>
+
+### MMAE · 2,000 requests
 
 | Model | IFR (%) | CR (%) | EMR (%) |
 |:---|---:|---:|---:|
@@ -27,7 +53,7 @@ C2MA surpasses the reported open-weight baselines in exact match on full MMAE an
 
 [All comparisons](https://code2multiaudio.pages.dev/data/comparisons.csv)
 
-## SkyAudio-EditBench · 2,220
+### SkyAudio-EditBench · 2,220 requests
 
 | Model | IF / 5 | Preservation / 5 | Pass (%) |
 |:---|---:|---:|---:|
@@ -43,6 +69,8 @@ C2MA surpasses the reported open-weight baselines in exact match on full MMAE an
 [Results by family](https://code2multiaudio.pages.dev/data/skyaudio.csv)
 
 C2MA was evaluated locally. Baseline scores are published results, with SkyAudio-V1 as an API reference. Runtime configurations differ. SkyAudio-EditBench requires both scores to reach 4/5. Of 203 unchanged outputs, 130 passed.
+
+</details>
 
 ## Citation
 
