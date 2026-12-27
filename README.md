@@ -7,7 +7,10 @@
 </p>
 
 <p align="center">
-  <a href="https://code2multiaudio.pages.dev/"><strong>🎧 Demo Page</strong></a>
+  <a href="https://code2multiaudio.pages.dev/"><strong>🎧&nbsp;Demo Page</strong></a> &nbsp; &nbsp;
+  <a href="https://code2multiaudio.pages.dev/C2MA-arXiv.pdf"><strong>📄&nbsp;Paper</strong></a> &nbsp; &nbsp;
+  <a href="https://github.com/wentaoL86/Code2MultiAudio"><strong>🐙&nbsp;GitHub</strong></a> &nbsp; &nbsp;
+  <a href="https://code2multiaudio.pages.dev/citation.bib"><strong>📚&nbsp;BibTeX</strong></a>
 </p>
 
 **Code2MultiAudio (C2MA)** turns a natural language instruction and its source audio into an executable program. Speech, music, and sound effects share one program, so a melody extracted in one step can guide a new instrument in the next.
@@ -41,8 +44,6 @@
 | **Code2MultiAudio** | **4.15** | **4.60** | **78.78** |
 
 C2MA was evaluated locally. Baseline scores are published results, with SkyAudio-V1 as an API reference. Runtime configurations differ. SkyAudio-EditBench requires both scores to reach 4/5. Of 203 unchanged outputs, 130 passed.
-
-[Paper](https://code2multiaudio.pages.dev/C2MA-arXiv.pdf) · [GitHub](https://github.com/wentaoL86/Code2MultiAudio) · [BibTeX](https://code2multiaudio.pages.dev/citation.bib)
 
 ## Citation
 
