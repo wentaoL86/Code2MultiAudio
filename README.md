@@ -2,11 +2,9 @@
 <p align="center"><strong>A Code-Centric Paradigm for Editing Speech, Music, and Sound Effects</strong></p>
 <p align="center">Wentao Lei &nbsp;·&nbsp; Ruoshui Yang &nbsp;·&nbsp; Tianxin Xie &nbsp;·&nbsp; Li Liu<sup>*</sup><br>
 The Hong Kong University of Science and Technology (Guangzhou) · HKUST(GZ)<br><sub>* Corresponding author</sub></p>
-<p align="center"><a href="assets/c2ma/C2MA-arXiv.pdf">Preprint</a> · <a href="assets/c2ma/framework.pdf">Framework</a> · <a href="assets/c2ma/citation.bib">BibTeX</a></p>
+<p align="center"><a href="https://code2multiaudio.pages.dev/"><strong>Audio Demo</strong></a> · <a href="https://code2multiaudio.pages.dev/C2MA-arXiv.pdf">Preprint</a> · <a href="https://code2multiaudio.pages.dev/citation.bib">BibTeX</a></p>
 
-[![C2MA generates, executes and verifies audio editing programs.](assets/c2ma/framework.png)](assets/c2ma/framework.pdf)
-
-[中文](README.zh-CN.md)
+[![C2MA generates, executes and verifies audio editing programs.](framework.png)](https://code2multiaudio.pages.dev/framework.pdf)
 
 What if a violin should double the piano one octave higher? C2MA transcribes the piano once, shifts the score by 12 semitones, renders the violin, and mixes it with the original piano. Both parts share the same note timings.
 
@@ -27,7 +25,7 @@ C2MA surpasses the reported open-weight baselines in exact match on full MMAE an
 | SkyAudio-V1 | 50.61 | 84.56 | 10.40 |
 | **Code2MultiAudio** | **48.23** | **86.75** | **12.00** |
 
-[All comparisons](assets/c2ma/comparisons.csv) · [Task breakdown](assets/c2ma/subtasks.csv)
+[All comparisons](https://code2multiaudio.pages.dev/data/comparisons.csv)
 
 ## SkyAudio-EditBench · 2,220
 
@@ -42,7 +40,7 @@ C2MA surpasses the reported open-weight baselines in exact match on full MMAE an
 | SkyAudio-V1 | 4.67 | 4.82 | 90.32 |
 | **Code2MultiAudio** | **4.15** | **4.60** | **78.78** |
 
-[Results by family](assets/c2ma/skyaudio.csv)
+[Results by family](https://code2multiaudio.pages.dev/data/skyaudio.csv)
 
 C2MA was evaluated locally. Baseline scores are published results, with SkyAudio-V1 as an API reference. Runtime configurations differ. SkyAudio-EditBench requires both scores to reach 4/5. Of 203 unchanged outputs, 130 passed.
 
